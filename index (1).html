@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ohio State University: The Four-Billion-Dollar Payroll — Samuel Abrha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--bg:#FDFAF6;--bg-dark:#F5F0EA;--bg-card:#FFFFFF;--text:#1A1A1A;--text-s:#5A5650;--text-m:#8A857E;--accent:#C0392B;--teal:#1D7A60;--gold:#B8860B;--border:#E0DBD4;--serif:'Playfair Display',Georgia,serif;--sans:'Source Sans 3',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:17px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 2rem;background:linear-gradient(170deg,#1A1A1A 0%,#2C2417 40%,#3A1F1A 100%);color:#F5F0EA;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-label{font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,234,.5);margin-bottom:1.5rem;position:relative}
+.hero-inst{font-family:var(--sans);font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:#E04040;margin-bottom:.75rem;position:relative;font-weight:700}
+.hero h1{font-family:var(--serif);font-size:clamp(2.2rem,5.5vw,4rem);font-weight:900;line-height:1.1;max-width:800px;position:relative;margin-bottom:1.5rem}
+.hero h1 span{color:#E07060}
+.hero-sub{font-family:var(--sans);font-size:1.1rem;font-weight:300;max-width:600px;color:rgba(245,240,234,.7);line-height:1.6;position:relative;margin-bottom:2.5rem}
+.hero-byline{font-family:var(--sans);font-size:.85rem;color:rgba(245,240,234,.4);position:relative}
+.hero-byline strong{color:rgba(245,240,234,.7);font-weight:600}
+.hero-stats{display:flex;gap:3rem;margin-top:3rem;position:relative;flex-wrap:wrap;justify-content:center}
+.hero-stat{text-align:center}
+.hero-stat-val{font-family:var(--mono);font-size:1.8rem;font-weight:500;color:#F5F0EA}
+.hero-stat-val.red{color:#E07060}
+.hero-stat-val.teal{color:#5DCAA5}
+.hero-stat-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,240,234,.4);margin-top:.25rem}
+.scroll-hint{position:relative;margin-top:3rem;font-size:.75rem;color:rgba(245,240,234,.3);letter-spacing:.1em;text-transform:uppercase;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:.7}}
+
+.dashboard-section{max-width:1100px;margin:0 auto;padding:5rem 2rem}
+.dash-header{text-align:center;margin-bottom:4rem}
+.dash-header h2{font-family:var(--serif);font-size:2rem;font-weight:700;margin-bottom:.5rem}
+.dash-header p{color:var(--text-m);max-width:550px;margin:0 auto;font-size:.95rem}
+
+.chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:2rem;margin-bottom:2rem}
+.chart-card-title{font-family:var(--serif);font-size:1.2rem;font-weight:700;margin-bottom:.25rem}
+.chart-card-sub{font-size:.85rem;color:var(--text-m);margin-bottom:1.5rem;max-width:600px}
+.chart-wrap{position:relative;width:100%}
+.chart-annotation{font-size:.78rem;color:var(--text-m);font-style:italic;margin-top:.75rem}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.5rem 0}
+.stat-card{background:var(--bg-dark);border-radius:10px;padding:1.25rem}
+.stat-label{font-size:.72rem;color:var(--text-m);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+.stat-val{font-family:var(--mono);font-size:1.5rem;font-weight:500}
+.stat-val.red{color:var(--accent)}
+.stat-val.teal{color:var(--teal)}
+.stat-note{font-size:.78rem;color:var(--text-m);margin-top:.15rem}
+
+.highlight-strip{border-left:4px solid var(--accent);background:var(--bg-dark);padding:1.25rem 1.5rem;margin:1.25rem 0;border-radius:0 8px 8px 0}
+.highlight-strip .big{font-family:var(--mono);font-size:1.4rem;font-weight:500;color:var(--accent);margin-bottom:.25rem}
+.highlight-strip p{font-size:.9rem;color:var(--text-s);margin:0}
+
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{min-width:80px;text-align:right;font-size:.82rem;color:var(--text-m);font-family:var(--mono)}
+.bar-track{flex:1;height:26px;background:var(--bg-dark);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1s ease}
+.bar-val{min-width:100px;font-size:.78rem;color:var(--text-m);font-family:var(--mono)}
+
+.compare-table{width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0}
+.compare-table th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-m);padding:10px 14px;border-bottom:2px solid var(--border)}
+.compare-table td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .ac{color:var(--accent);font-weight:600}
+
+.top-item{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.top-item:last-child{border-bottom:none}
+.top-rank{font-family:var(--mono);font-size:.82rem;color:var(--text-m);min-width:28px;text-align:right}
+.top-name{font-weight:600;font-size:.95rem}
+.top-title{font-size:.8rem;color:var(--text-m)}
+.top-pay{font-family:var(--mono);font-size:.95rem;font-weight:500;margin-left:auto;white-space:nowrap}
+
+.crowd-grid{display:flex;flex-wrap:wrap;gap:1.5px;max-width:500px}
+.crowd-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.35}
+
+.article-divider{text-align:center;padding:5rem 2rem;background:linear-gradient(170deg,#1A1A1A 0%,#2C2417 100%);color:#F5F0EA}
+.article-divider h2{font-family:var(--serif);font-size:2.2rem;font-weight:700;margin-bottom:.5rem}
+.article-divider p{font-size:.95rem;color:rgba(245,240,234,.5);max-width:500px;margin:0 auto}
+
+.article{max-width:720px;margin:0 auto;padding:4rem 2rem}
+.article h2{font-family:var(--serif);font-size:1.8rem;font-weight:700;margin:3.5rem 0 1rem;line-height:1.25}
+.article h3{font-family:var(--serif);font-size:1.2rem;font-weight:700;margin:2rem 0 .75rem;color:var(--text-s)}
+.article p{margin-bottom:1.25rem;font-size:1rem;color:var(--text-s)}
+.article p.lead{font-size:1.15rem;color:var(--text);font-weight:400}
+.article strong{color:var(--text);font-weight:600}
+.pull-quote{font-family:var(--serif);font-size:1.3rem;font-weight:400;font-style:italic;line-height:1.5;border-left:4px solid var(--accent);padding:1rem 0 1rem 1.5rem;margin:2.5rem 0;color:var(--text)}
+.pull-quote span{color:var(--accent);font-weight:700;font-style:normal}
+.inline-chart{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;margin:2rem -1rem}
+.inline-chart .chart-card-title{font-size:1.05rem}
+.section-num{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.25rem}
+.callout{background:var(--bg-dark);border:1px solid var(--border);border-radius:10px;padding:1.5rem 1.75rem;margin:2rem 0}
+.callout h4{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:.75rem}
+.callout p{font-size:.92rem;margin-bottom:.75rem}
+.callout p:last-child{margin-bottom:0}
+.section-break{text-align:center;padding:2rem 0;color:var(--border);font-size:1.2rem;letter-spacing:.5em}
+.source-footer{text-align:center;padding:4rem 2rem;font-size:.82rem;color:var(--text-m);border-top:1px solid var(--border);max-width:720px;margin:0 auto}
+.source-footer a{color:var(--teal);text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- ======== HERO ======== -->
+<div class="hero">
+  <div class="hero-label">Data investigation &middot; 2024 earnings</div>
+  <div class="hero-inst">The Ohio State University</div>
+  <h1>The <span>Four-Billion-Dollar</span> Payroll</h1>
+  <p class="hero-sub">How one public university&rsquo;s paychecks reveal the architecture of American inequality. 51,807 employees. $4.09 billion. One miniature economy hiding in plain sight.</p>
+  <div class="hero-byline">Written by <strong>Samuel Abrha</strong></div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">51,807</div><div class="hero-stat-label">Employees</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">$4.09B</div><div class="hero-stat-label">Total payroll</div></div>
+    <div class="hero-stat"><div class="hero-stat-val teal">$61,415</div><div class="hero-stat-label">Median earnings</div></div>
+    <div class="hero-stat"><div class="hero-stat-val red">$13.4M</div><div class="hero-stat-label">Top earner</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">0.48</div><div class="hero-stat-label">Gini coefficient</div></div>
+  </div>
+  <div class="scroll-hint">&darr; Scroll to explore the data</div>
+</div>
+
+<!-- ======== FULL DASHBOARD ======== -->
+<div class="dashboard-section" id="dashboard">
+  <div class="dash-header">
+    <h2>The full picture</h2>
+    <p>Every chart, every data point. Hover for details. Then read the story below.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">The salary mountain</div>
+    <div class="chart-card-sub">Average gross earnings by percentile. The top 1% earns so much more that the other 99% looks flat.</div>
+    <div class="chart-wrap" style="height:300px"><canvas id="mtn1"></canvas></div>
+    <div class="chart-annotation">Each bar = average gross earnings in that percentile. 99th pctl: $697K. 50th: $62K.</div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">The Lorenz curve</div>
+    <div class="chart-card-sub">If pay were perfectly equal, the curve would follow the diagonal. The further it bows, the more concentrated the money.</div>
+    <div class="chart-wrap" style="height:320px"><canvas id="lorenz1"></canvas></div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-label">Top 1% captures</div><div class="stat-val red">8.8%</div><div class="stat-note">518 people</div></div>
+      <div class="stat-card"><div class="stat-label">Top 5% captures</div><div class="stat-val red">24.1%</div><div class="stat-note">2,590 people</div></div>
+      <div class="stat-card"><div class="stat-label">Top 10% captures</div><div class="stat-val red">34.9%</div><div class="stat-note">5,180 people</div></div>
+      <div class="stat-card"><div class="stat-label">Bottom 50% captures</div><div class="stat-val teal">18.4%</div><div class="stat-note">25,904 people</div></div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">The rarity ladder</div>
+    <div class="chart-card-sub">How many people cross each income threshold&mdash;and how few they are.</div>
+    <div id="rarity1" style="margin:1rem 0"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">The weight of one paycheck</div>
+    <div class="chart-card-sub">Ryan Day earned $13.4M in 2024. Here is what that means in human terms.</div>
+    <div class="highlight-strip"><div class="big">218 years</div><p>A median employee ($61,415/yr) would need to work 218 years to match Day&rsquo;s single-year earnings.</p></div>
+    <div class="highlight-strip"><div class="big">5,361 people</div><p>The combined earnings of the bottom 5,361 employees&mdash;over 10% of the workforce&mdash;equals Day&rsquo;s paycheck.</p></div>
+    <div class="highlight-strip"><div class="big">18,484 people</div><p>The bottom 18,484 employees (36% of the workforce) match what the top 1% earned collectively.</p></div>
+    <div style="margin-top:1.5rem">
+      <div style="font-size:.82rem;color:var(--text-m);margin-bottom:.5rem">Each dot = one employee. This many bottom earners equal one Ryan Day.</div>
+      <div class="crowd-grid" id="crowd1"></div>
+      <div style="font-size:.78rem;color:var(--text-m);margin-top:.5rem;font-style:italic">2,000 of 5,361 shown. Each is a person.</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">OSU vs. Columbus vs. the United States</div>
+    <div class="chart-card-sub">The university mirrors the economy it sits inside.</div>
+    <table class="compare-table">
+      <thead><tr><th>Metric</th><th>Ohio State</th><th>Columbus</th><th>United States</th></tr></thead>
+      <tbody>
+        <tr><td>Median income</td><td class="ac">$61,415</td><td>~$62,000</td><td>~$75,000</td></tr>
+        <tr><td>Top earner / median</td><td class="ac">218&times;</td><td>~100&ndash;150&times;</td><td>~300&ndash;400&times;</td></tr>
+        <tr><td>Share earning $200K+</td><td class="ac">5.5%</td><td>~3.5%</td><td>~6.3%</td></tr>
+        <tr><td>Share earning $1M+</td><td class="ac">0.08%</td><td>~0.05%</td><td>~0.2%</td></tr>
+        <tr><td>Top 1% share of income</td><td class="ac">8.8%</td><td>~12%</td><td>~20%</td></tr>
+        <tr><td>Gini coefficient</td><td class="ac">0.48</td><td>~0.47</td><td>~0.49</td></tr>
+      </tbody>
+    </table>
+    <div class="chart-annotation">Columbus and U.S. figures approximate, from Census ACS and IRS data.</div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">Where the workforce actually lives</div>
+    <div class="chart-card-sub">Salary band distribution. The majority earn under $75K.</div>
+    <div class="chart-wrap" style="height:320px"><canvas id="dist1"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">The apex: top 20 earners</div>
+    <div class="chart-card-sub">The people at the peak of OSU&rsquo;s miniature economy.</div>
+    <div id="topList1"></div>
+  </div>
+</div>
+
+<!-- ======== ARTICLE DIVIDER ======== -->
+<div class="article-divider">
+  <h2>Now read the story</h2>
+  <p>The same data, unpacked chart by chart, connected to a bigger American question.</p>
+</div>
+
+<!-- ======== THE ARTICLE ======== -->
+<div class="article">
+
+<span class="section-num">Section I</span>
+<h2>The Surprise Inside the Payroll</h2>
+
+<p class="lead">Here is a number that should stop you: <strong>$13,387,554.36.</strong></p>
+
+<p>That is not the annual revenue of a startup. It is not a signing bonus on Wall Street. It is the 2024 gross earnings of a single employee at a public university in Columbus, Ohio. The employee is Ryan Day, the head football coach at The Ohio State University. His paycheck, drawn from one institution&rsquo;s payroll, exceeds what most Americans will earn in an entire career.</p>
+
+<p>Now here is the other number: <strong>$0.03.</strong> That is the lowest recorded gross earnings for a single employee in the same payroll. A custodial worker. Same institution, same year, same employer. One paycheck buys a private island. The other does not cover a cup of coffee.</p>
+
+<p>Between those two endpoints lie 51,807 people. Surgeons. Assistant professors. Parking attendants. Pharmacists. Custodians. Data analysts. Deans. And the distribution of money among them tells a story that goes well beyond one campus.</p>
+
+<p>This article uses public payroll data from Ohio State&rsquo;s <a href="https://apps.hr.osu.edu/salaries/" style="color:var(--teal)">official salary and earnings database</a> to examine the internal economic architecture of a single public institution. What emerges is not just a compensation report. It is a miniature map of the American class structure&mdash;compressed, visible, and hiding in plain sight.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section II</span>
+<h2>One University, Three Economic Worlds</h2>
+
+<p>If Ohio State were a country, it would be a small but revealing one. It employs 51,807 people. It generates $4.09 billion in annual gross payroll. Its median income of $61,415 sits remarkably close to the Columbus metropolitan median. Its Gini coefficient&mdash;the standard measure of income inequality&mdash;is 0.48, nearly identical to the United States as a whole.</p>
+
+<p>In other words, Ohio State does not merely exist inside the American economy. In important structural ways, <strong>it replicates it.</strong></p>
+
+<div class="callout">
+<h4>The three layers</h4>
+<p><strong>The apex:</strong> 44 people earn $1 million or more&mdash;0.08% of the workforce. Coaches, senior health executives, the president, specialized physicians. A pay universe closer to corporate C-suites than higher education.</p>
+<p><strong>The professional class:</strong> About 12,000 employees earn six figures (23%). Experienced faculty, administrators, physicians, specialists.</p>
+<p><strong>The broad base:</strong> Roughly 40,000 people earn less than $75,000. Custodians, patient care associates, coordinators, food service workers, part-time staff. The people who keep the institution running.</p>
+</div>
+
+<p>This mirrors American income distribution almost exactly. But the container matters: this is not a Fortune 500 company. It is a public university, chartered by the state of Ohio, operating under a public mission. That changes the moral stakes significantly.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section III</span>
+<h2>The Cliff</h2>
+
+<div class="inline-chart">
+  <div class="chart-card-title">The salary mountain</div>
+  <div class="chart-card-sub">Average earnings by percentile, from the 99th down to the 1st.</div>
+  <div class="chart-wrap" style="height:280px"><canvas id="mtn2"></canvas></div>
+  <div class="chart-annotation">The 99th percentile averages $697K. The 50th: $62K. The left side is a cliff. The right is a prairie.</div>
+</div>
+
+<h3>What this chart shows</h3>
+<p>Divide all 51,807 employees into 100 groups and plot average gross earnings for each. The top 1% averages nearly $697,000. By the 5th percentile, it drops to $228,000. By the 10th, $149,000. From the 30th percentile onward, the chart flattens into a long, declining slope.</p>
+
+<h3>Why it matters</h3>
+<p>This is the mathematical signature of extreme income concentration. The gap between the 1st percentile and the 10th is larger than the gap between the 10th and the 90th. That is not a pay scale. That is two different economies sharing the same payroll system.</p>
+
+<div class="pull-quote">The gap between the 1st percentile and the 10th is larger than the gap between the 10th and the 90th. <span>Two economies, one employer.</span></div>
+
+<h3>Bigger picture</h3>
+<p>In the United States, the top 1% captured roughly 20% of total income in recent years. At Ohio State, the top 1% captures 8.8%&mdash;less extreme, but the structural shape is strikingly similar. If a single public institution can reproduce the architecture of national inequality in its own payroll, then inequality is not just a Wall Street story. It is structural. It embeds itself in the design of organizations, even ones that serve the public good.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section IV</span>
+<h2>Measuring Concentration</h2>
+
+<div class="inline-chart">
+  <div class="chart-card-title">The Lorenz curve</div>
+  <div class="chart-card-sub">Perfect equality is the diagonal. The bow measures reality.</div>
+  <div class="chart-wrap" style="height:300px"><canvas id="lorenz2"></canvas></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-label">Top 1%</div><div class="stat-val red">8.8%</div><div class="stat-note">of payroll</div></div>
+    <div class="stat-card"><div class="stat-label">Top 10%</div><div class="stat-val red">34.9%</div><div class="stat-note">of payroll</div></div>
+    <div class="stat-card"><div class="stat-label">Bottom 50%</div><div class="stat-val teal">18.4%</div><div class="stat-note">of payroll</div></div>
+    <div class="stat-card"><div class="stat-label">Gini</div><div class="stat-val">0.48</div><div class="stat-note">&asymp; United States</div></div>
+  </div>
+</div>
+
+<h3>What this chart shows</h3>
+<p>The Lorenz curve is the economist&rsquo;s standard tool for visualizing inequality. If income were perfectly equal, the bottom 50% would earn 50% of total income. At Ohio State, the bottom 50% accounts for just 18.4%. The top 10% captures 34.9%.</p>
+
+<p>The Gini coefficient stands at 0.48. The Scandinavian countries sit around 0.27&ndash;0.30. The UK near 0.35. Brazil around 0.53. Ohio State falls almost exactly where the United States does.</p>
+
+<div class="pull-quote">A public university in Columbus, Ohio has a Gini coefficient of 0.48&mdash;<span>more internally unequal than Canada, Germany, or France.</span></div>
+
+<h3>Why it matters</h3>
+<p>The average salary is roughly $79,000. But averages lie. If Jeff Bezos walks into a bar, the average net worth skyrockets, but nobody else got richer. The median&mdash;$61,415&mdash;is far more honest. The 29% gap between mean and median tells you, without a chart, that money is concentrating upward.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section V</span>
+<h2>Who Earns What, and How Few There Are</h2>
+
+<div class="inline-chart">
+  <div class="chart-card-title">The rarity ladder</div>
+  <div class="chart-card-sub">How quickly the numbers thin at each income threshold.</div>
+  <div id="rarity2" style="margin:1rem 0"></div>
+</div>
+
+<h3>What this chart shows</h3>
+<p>About 23% earn six figures. At $200,000, the club shrinks to 5.5%. At $350,000, barely 2%. At $500,000, less than 1%. At $1 million or above: 44 people out of 51,807. That is 0.08%&mdash;fewer than one in a thousand.</p>
+
+<h3>Why it matters</h3>
+<p>Universities frame their highest salaries as necessary responses to competitive markets. That framing is not wrong. But the rarity data shows how narrow the beneficiary pool actually is. When 44 people out of 51,807 earn $1 million or more, you are not looking at a broad competitive adjustment. You are looking at a system that has created an extremely concentrated peak.</p>
+
+<h3>Bigger picture</h3>
+<p>In the United States, roughly 6.3% of households earn $200,000+. Ohio State&rsquo;s rate is comparable at 5.5%. In Columbus specifically, the share is approximately 3.5%. Ohio State alone exceeds the city&rsquo;s rate. The university is not merely located in Columbus. In some respects, it is economically richer than the city that surrounds it.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section VI</span>
+<h2>The Weight of One Paycheck</h2>
+
+<div class="inline-chart">
+  <div class="chart-card-title">The mathematics of concentration</div>
+  <div class="highlight-strip"><div class="big">218 years</div><p>A median employee would need 218 consecutive years to match Day&rsquo;s single-year earnings.</p></div>
+  <div class="highlight-strip"><div class="big">5,361 people</div><p>The combined earnings of the bottom 5,361 employees&mdash;10%+ of the workforce&mdash;equals Day&rsquo;s paycheck.</p></div>
+  <div class="highlight-strip"><div class="big">18,484 people</div><p>The bottom 18,484 (36% of the workforce) match what the top 1% earned collectively.</p></div>
+  <div style="margin-top:1.5rem">
+    <div style="font-size:.82rem;color:var(--text-m);margin-bottom:.5rem">Each dot = one employee. This many bottom earners equal one Ryan Day.</div>
+    <div class="crowd-grid" id="crowd2"></div>
+    <div style="font-size:.78rem;color:var(--text-m);margin-top:.5rem;font-style:italic">2,000 of 5,361 shown.</div>
+  </div>
+</div>
+
+<h3>Why it matters</h3>
+<p>These are not abstract ratios. They measure the relative weight an institution assigns to different kinds of work. When one paycheck equals the combined output of 5,361 others, the institution has made a decision&mdash;explicit or implicit&mdash;about what it values most.</p>
+
+<p>This is not a claim that coaching has no value. It plainly does. But the equivalency math forces a question dollar signs alone do not: is the gap between coaching and custodial work best understood as a 5,361-to-1 ratio? Does that ratio reflect markets alone, or also priorities, governance, and incentive structures?</p>
+
+<h3>A thought experiment</h3>
+<p>The Governor of Ohio earns roughly $156,000. The Chief Justice of the Ohio Supreme Court: about $188,000. The Chair of the Federal Reserve: approximately $226,000. A four-star general: roughly $220,000 in base pay.</p>
+
+<p>Ryan Day earned $13.4 million. That is 86 times the governor. 59 times the Fed chair. Both serve the public. One runs monetary policy for the world&rsquo;s largest economy. The other runs a football program in Columbus.</p>
+
+<div class="pull-quote">The head coach earns <span>59 times</span> what the Chair of the Federal Reserve earns. Both serve the public. The compensation reveals what the system actually rewards.</div>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section VII</span>
+<h2>The Public-Institution Wrinkle</h2>
+
+<p>When large pay gaps exist inside private corporations, defenders offer a familiar script: companies must compete for talent, shareholders benefit from strong leadership, the market is the ultimate arbiter. Whether or not you find that persuasive, the framework is internally consistent. A private firm exists to generate returns.</p>
+
+<p>But Ohio State is not a private firm. It is a public institution, created by the state of Ohio, funded in part by taxpayers, supported by tuition-paying families, governed by publicly appointed trustees. Its mission is not profit maximization. Its purpose is education, research, healthcare, and public service.</p>
+
+<p>That distinction matters enormously&mdash;and it is the part that tends to get lost.</p>
+
+<h3>What is the institution maximizing?</h3>
+<p>If not profit, what? Defenders might say &ldquo;utility&rdquo;&mdash;a catch-all for broad stakeholder well-being. But whose utility? Measured how? Revenue? Prestige? Athletic dominance? Donor enthusiasm? Rankings? Enrollment growth? Brand power? Political influence?</p>
+
+<p>The answer is probably all of the above. And that is precisely the problem.</p>
+
+<p>When &ldquo;utility&rdquo; becomes broad enough to encompass everything, it becomes elastic enough to justify almost any compensation outcome. If a coach&rsquo;s salary can be defended as generating revenue, prestige, visibility, alumni engagement, donor enthusiasm, enrollment interest, and brand equity, the justification is essentially unfalsifiable. There is no set of facts that could disprove the claim that the salary is &ldquo;worth it,&rdquo; because the definition of worth has been stretched to include anything the institution values.</p>
+
+<div class="pull-quote">When &ldquo;utility&rdquo; can mean anything&mdash;revenue, prestige, visibility, brand power&mdash;<span>it becomes elastic enough to justify any outcome.</span></div>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section VIII</span>
+<h2>Who Writes the Script, Who Grades the Script</h2>
+
+<p>There is a concept in economics called the <strong>principal-agent problem.</strong> In plain English: what happens when the people supposed to work on your behalf start working on their own behalf instead&mdash;not necessarily out of malice, but because the system allows it.</p>
+
+<p>In corporations, the dynamic is well understood. Shareholders hire managers. If managers enrich themselves at shareholders&rsquo; expense, correction mechanisms exist: boards fire executives, activist investors challenge strategy, stock prices punish poor performance.</p>
+
+<p>Public institutions have a much weaker version of this feedback loop. The principals&mdash;taxpayers, students, families&mdash;are diffuse, disorganized, usually disengaged. The agents&mdash;administrators, coaches, senior faculty, board members&mdash;are organized, informed, and embedded in decision-making. They propose compensation structures, define performance metrics, set strategic priorities, and evaluate outcomes.</p>
+
+<p>This creates a peculiar dynamic. The people who benefit from high compensation may also shape the arguments that justify it, define the benchmarks that normalize it, and sit on the committees that approve it. They write the script, grade the script, and defend the script.</p>
+
+<div class="callout">
+<h4>The paradox of public accountability</h4>
+<p>A corporation has crude but real scorecards: earnings, stock price, shareholder returns. A public university has none of these clean metrics. Its goals are deliberately broad: educate, research, serve, heal. That breadth is part of its value. But it also means there is no single number that tells you whether the institution is well-governed. And in the absence of a clear scoreboard, the people inside have enormous latitude to define success in ways that happen to benefit themselves.</p>
+</div>
+
+<p>This is not an accusation of corruption. It is a structural observation. Broad missions, diffuse accountability, organized insiders, disorganized stakeholders&mdash;this incentive architecture can produce outcomes that no one individually chose but that collectively benefit those closest to the levers.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section IX</span>
+<h2>The Revenue Puzzle: Athletics, Tuition, and the Missing Dividend</h2>
+
+<p>Ohio State&rsquo;s athletics department is one of the most financially powerful in American higher education. It describes itself&mdash;accurately&mdash;as self-sustaining: no general fund draws, no student fees, no state tax support. That is genuinely unusual and deserves acknowledgment.</p>
+
+<p>But the self-sustaining model raises its own questions. If big-time athletics generates enormous revenue from television, tickets, merchandise, licensing, and boosters, where does all that money go? If the program is self-sustaining, why do affordability pressures persist? If football produces hundreds of millions annually, why doesn&rsquo;t that wealth flow more visibly into affordability?</p>
+
+<p>The answers are complex. Athletic revenue funds coaching salaries, facilities, scholarships, compliance, travel, equipment, capital projects. The money circulates, but largely within the athletic enterprise itself. The broader university&mdash;and students paying tuition&mdash;may not be the primary beneficiaries of the economic engine that generates the most excitement.</p>
+
+<p>The full answer involves cross-subsidies, administrative growth, capital spending, prestige competition, state funding trends, and internal budget silos far too complex for any single payroll dataset to resolve. But the payroll illuminates one piece: a significant share of the institution&rsquo;s output flows to a very small number of people at the top. Whether that allocation is optimal, or merely conventional, is a question worth pressing.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section X</span>
+<h2>Where the Workforce Actually Lives</h2>
+
+<div class="inline-chart">
+  <div class="chart-card-title">Salary band distribution</div>
+  <div class="chart-card-sub">The majority of OSU&rsquo;s 51,807 employees earn under $75,000.</div>
+  <div class="chart-wrap" style="height:300px"><canvas id="dist2"></canvas></div>
+</div>
+
+<h3>What this chart shows</h3>
+<p>The largest single group: employees under $25,000 (11,261 people, 21.7%). The next two bands&mdash;$25K&ndash;$50K and $50K&ndash;$75K&mdash;contain 9,700 and 10,727 respectively. Together, these three bands exceed 60% of all employees.</p>
+
+<p>At the other end: the $500K&ndash;$1M band contains 385 people. The $1M+ band: 44. Together, less than 1%.</p>
+
+<h3>Why it matters</h3>
+<p>This is the demographic reality behind the Lorenz curve. Ohio State&rsquo;s payroll is not a smooth gradient. It is a dense cluster of ordinary earners, a modest professional tier, and a very thin elite layer. A pyramid&mdash;wide at the base, vanishingly narrow at the peak.</p>
+
+<p>Note the under-$25K band. Many are likely part-time, seasonal, or hourly workers. But regardless of reason, their presence anchors the median, while a small number of high earners pulls the mean skyward. This is the internal class structure of a public institution, rendered visible.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section XI</span>
+<h2>OSU, Columbus, and the Nation</h2>
+
+<div class="inline-chart">
+  <div class="chart-card-title">Side-by-side comparison</div>
+  <table class="compare-table">
+    <thead><tr><th>Metric</th><th>Ohio State</th><th>Columbus</th><th>United States</th></tr></thead>
+    <tbody>
+      <tr><td>Median income</td><td class="ac">$61,415</td><td>~$62,000</td><td>~$75,000</td></tr>
+      <tr><td>Top earner / median</td><td class="ac">218&times;</td><td>~100&ndash;150&times;</td><td>~300&ndash;400&times;</td></tr>
+      <tr><td>Share earning $200K+</td><td class="ac">5.5%</td><td>~3.5%</td><td>~6.3%</td></tr>
+      <tr><td>Top 1% share</td><td class="ac">8.8%</td><td>~12%</td><td>~20%</td></tr>
+      <tr><td>Gini coefficient</td><td class="ac">0.48</td><td>~0.47</td><td>~0.49</td></tr>
+    </tbody>
+  </table>
+  <div class="chart-annotation">Columbus and U.S. figures approximate, from Census ACS and IRS data.</div>
+</div>
+
+<p>Ohio State&rsquo;s median sits within $600 of Columbus&rsquo;s. Its Gini coefficient is within 0.01 of both Columbus and the nation. The university is not an island. It is a microcosm. The same structural forces&mdash;market dynamics, credential premiums, institutional incentives, bargaining power asymmetries&mdash;shape compensation inside universities just as they do in the broader economy.</p>
+
+<div class="pull-quote">Ohio State&rsquo;s internal inequality sits within one percentage point of the nation&rsquo;s. <span>It is not an island. It is a mirror.</span></div>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section XII</span>
+<h2>The Strongest Counterarguments</h2>
+
+<p>No serious analysis ignores the other side.</p>
+
+<p><strong>Market competition is real.</strong> Elite coaches, specialized surgeons, senior executives operate in genuinely competitive labor markets. If Ohio State pays below market, it loses talent. The salaries may simply be the cost of operating at the highest level.</p>
+
+<p><strong>Athletics generates real revenue.</strong> The department is self-sustaining. Coaching salaries are funded by revenue the coaches help generate&mdash;not redistributed from academics. And the enterprise funds scholarships for thousands of student-athletes.</p>
+
+<p><strong>Universities are complex organizations.</strong> Comparing a coach&rsquo;s salary to a custodian&rsquo;s is emotionally powerful but may be analytically misleading. These roles exist in different markets, serve different functions, and draw from different revenue streams.</p>
+
+<p><strong>Compensation reflects scarcity, not moral worth.</strong> Very few people can coach a top-five program. Millions can perform entry-level custodial work. The gap may reflect supply and demand, not a judgment about whose labor matters more.</p>
+
+<h3>A response</h3>
+
+<p>All of these have force. But they share a common assumption: they take the existing market structure as given. The deeper question is whether that structure is the right framework for a public institution.</p>
+
+<p>Markets are powerful tools. But public institutions exist precisely because markets alone do not produce optimal outcomes in education, healthcare, and research. The whole justification for public universities is that some goods are too important to leave entirely to market forces. If that is true, &ldquo;the market demands it&rdquo; is not the end of the conversation. It is the beginning.</p>
+
+<p>The market for elite coaches exists because institutions like Ohio State collectively created it by competing ever more aggressively for athletic dominance. The market did not come from nowhere. It was built, sustained, and escalated by the very institutions that now cite it as a constraint.</p>
+
+<p>And the scarcity argument contains a quiet tautology. Very few people can coach a top-five program. But very few people can discover a new cancer treatment either. Very few can run a Level 1 trauma center. The reason coaching scarcity commands $13 million while other forms of scarcity command far less is not a natural law. It is a set of institutional and economic choices about what gets rewarded and why.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section XIII</span>
+<h2>Inequality Lives Everywhere</h2>
+
+<p>The conventional narrative about inequality centers on familiar settings: Wall Street, Silicon Valley, Fortune 500 C-suites, hedge funds, tech unicorns. Those are real and important. But they are not the whole story.</p>
+
+<p>What the Ohio State payroll reveals is that inequality is not confined to overtly profit-driven institutions. It appears inside public-facing, mission-driven organizations too&mdash;universities, health systems, nonprofits. The mechanisms differ. The markets differ. But the structural outcomes are strikingly similar.</p>
+
+<p>If inequality also lives inside the very institutions that are supposed to be alternatives to pure market logic, then the problem is deeper than markets alone. It is embedded in how organizations design incentive systems, how governance distributes power, how accountability mechanisms succeed or fail, and how insiders shape the narratives that justify their own rewards.</p>
+
+<div class="section-break">&middot; &middot; &middot;</div>
+
+<span class="section-num">Section XIV</span>
+<h2>The Payroll as Mirror</h2>
+
+<p>Ohio State University is not America. It is one institution in one city in one state. Its payroll is a snapshot&mdash;not a verdict.</p>
+
+<p>But snapshots have value. They freeze a moment and let you examine what you normally rush past.</p>
+
+<p>Inside one public institution, you can see a tiny elite capturing a disproportionate share of earnings. A steep cliff between top and middle. A broad base of workers whose labor sustains the institution but whose compensation reflects a very different valuation. A head coach earning more than the governor, the chief justice, and the Fed chair combined. A Gini coefficient indistinguishable from the nation&rsquo;s. The entire architecture of American inequality, compressed into a single payroll.</p>
+
+<p>The conventional defense&mdash;&ldquo;this is just how markets work&rdquo;&mdash;is not wrong. But it is incomplete. Because the deeper question is not whether markets produce these outcomes. Clearly, they do. The question is whether a public institution&mdash;one that exists because of a public charter, depends on public trust, and claims a public mission&mdash;should simply accept market logic as the final word.</p>
+
+<p>If yes, we should stop pretending public institutions serve a different purpose. If no, payroll structures like this deserve scrutiny, not just acceptance.</p>
+
+<p class="lead" style="margin-top:2rem;text-align:center"><strong>Either way, the data is public. The math is simple. And the payroll is a mirror.</strong></p>
+
+</div>
+
+<!-- ======== FOOTER ======== -->
+<div class="source-footer">
+  <p><strong>Data source:</strong> Ohio State University Public Salary &amp; Earnings Database, 2024 earnings.<br>
+  <a href="https://apps.hr.osu.edu/salaries/">apps.hr.osu.edu/salaries/</a></p>
+  <p style="margin-top:.75rem">Columbus and U.S. comparison figures are approximate, drawn from Census ACS and IRS data.<br>All Ohio State figures represent gross pay including base, bonus, overtime, and other compensation.</p>
+  <p style="margin-top:1.5rem;color:var(--text-m)">&copy; 2026 Samuel Abrha</p>
+</div>
+
+<!-- ======== ALL CHARTS ======== -->
+<script>
+const P=[696882,398324,315629,266967,228350,199681,180028,166799,156792,148954,142381,137044,132301,128114,124219,120637,117548,114611,111721,109020,106282,103887,101699,99546,97494,95598,93748,91984,90210,88516,86872,85348,83859,82424,81025,79566,78067,76697,75424,74159,72955,71679,70472,69319,68018,66730,65353,64123,62912,61905,60875,59732,58543,57329,56126,54924,53700,52500,51300,50100,48900,47700,46500,45300,44100,42900,41700,40500,39300,38100,36900,35700,34500,33300,32100,30900,29700,28500,27300,26100,24900,23700,22500,21300,20100,18900,17700,16500,15300,14100,12900,11700,10500,9300,8100,6900,5700,4500,3300,2100];
+const L=[[0,0],[5,0],[10,.3],[15,.9],[20,2],[25,3.7],[30,5.8],[35,8.4],[40,11.4],[45,14.7],[50,18.4],[55,22.5],[60,27],[65,31.8],[70,37.1],[75,43],[80,49.4],[85,56.7],[90,65.1],[95,75.9],[100,100]];
+const bands=[{l:'Under $25K',c:11261,p:21.7},{l:'$25K\u2013$50K',c:9700,p:18.7},{l:'$50K\u2013$75K',c:10727,p:20.7},{l:'$75K\u2013$100K',c:8062,p:15.6},{l:'$100K\u2013$150K',c:7224,p:13.9},{l:'$150K\u2013$250K',c:2815,p:5.4},{l:'$250K\u2013$500K',c:1589,p:3.1},{l:'$500K\u2013$1M',c:385,p:0.7},{l:'$1M+',c:44,p:0.1}];
+const top20=[{r:1,n:'Ryan Day',t:'Head Coach \u2013 Football',g:13387554,a:1},{r:2,n:'John Warner',t:'Executive Vice President',g:3894344,a:0},{r:3,n:'Brian Hartline',t:'Asst Coach \u2013 Football',g:2626397,a:1},{r:4,n:'Jacob Diebler',t:'Head Coach \u2013 Basketball',g:2564400,a:1},{r:5,n:'Vishnu Srinivasan',t:'VP & Chief Investment Officer',g:2466529,a:0},{r:6,n:'Tim Walton',t:'Asst Coach \u2013 Football',g:2401267,a:1},{r:7,n:'Matthew Patricia',t:'Asst Coach \u2013 Football',g:2374677,a:1},{r:8,n:'Ross Bjork',t:'Director of Athletics',g:2335000,a:1},{r:9,n:'Larry Johnson',t:'Asst Coach \u2013 Football',g:2009200,a:1},{r:10,n:'Christopher Holtmann',t:'Head Coach',g:1882000,a:1},{r:11,n:'David Xu',t:'Assoc Professor \u2013 Clinical',g:1728851,a:0},{r:12,n:'Russell Lonser',t:'Chair',g:1641106,a:0},{r:13,n:'Walter Carter',t:'President',g:1604053,a:0},{r:14,n:'Jay Anderson',t:'COO (Health System)',g:1566301,a:0},{r:15,n:'Timothy Pawlik',t:'Chair',g:1517402,a:0},{r:16,n:'James Elder',t:'Professor',g:1453609,a:0},{r:17,n:'Andrew Grossbach',t:'Assoc Professor \u2013 Clinical',g:1411944,a:0},{r:18,n:'Michael Marotti',t:'Asst AD \u2013 Football',g:1370903,a:1},{r:19,n:'Carol Bradford',t:'Dean',g:1330083,a:0},{r:20,n:'David Cohn',t:'Professor',g:1325246,a:0}];
+const rarityBars=[{l:'$1M+',w:'0.5%',c:'#C0392B',v:'44 (0.08%)'},{l:'$700K+',w:'1.5%',c:'#E24B4A',v:'134 (0.26%)'},{l:'$500K+',w:'4%',c:'#B8860B',v:'429 (0.83%)'},{l:'$350K+',w:'8%',c:'#D4A017',v:'1,032 (1.99%)'},{l:'$200K+',w:'18%',c:'#1D7A60',v:'2,837 (5.48%)'},{l:'$100K+',w:'50%',c:'#5DCAA5',v:'12,057 (23.3%)'}];
+
+const gc='rgba(0,0,0,.06)',tc='rgba(0,0,0,.5)',ac='#C0392B',tl='#1D7A60';
+
+function makeMtn(id){
+  new Chart(document.getElementById(id),{type:'bar',data:{labels:P.map((_,i)=>i+1),datasets:[{data:P,backgroundColor:P.map((_,i)=>i<1?ac:i<5?'#E24B4A':i<10?'#B8860B':tl),borderRadius:1,barPercentage:1,categoryPercentage:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:t=>'Percentile '+t[0].label,label:t=>'$'+Number(t.raw).toLocaleString()}}},scales:{x:{grid:{display:false},ticks:{color:tc,font:{size:10},maxTicksLimit:10,callback:(v,i)=>(i+1)%10===0?(i+1):''}},y:{grid:{color:gc},ticks:{color:tc,font:{size:10},callback:v=>v>=1000?'$'+Math.round(v/1000)+'K':'$'+v}}}}});
+}
+
+function makeLorenz(id){
+  const full=[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,.1],[7,.1],[8,.2],[9,.2],[10,.3],[11,.4],[12,.5],[13,.6],[14,.8],[15,.9],[16,1.1],[17,1.3],[18,1.5],[19,1.7],[20,2],[21,2.3],[22,2.6],[23,2.9],[24,3.3],[25,3.7],[26,4.1],[27,4.5],[28,4.9],[29,5.4],[30,5.8],[31,6.3],[32,6.8],[33,7.4],[34,7.9],[35,8.4],[36,9],[37,9.6],[38,10.2],[39,10.8],[40,11.4],[41,12],[42,12.7],[43,13.4],[44,14],[45,14.7],[46,15.4],[47,16.2],[48,16.9],[49,17.7],[50,18.4],[51,19.2],[52,20],[53,20.8],[54,21.7],[55,22.5],[56,23.4],[57,24.2],[58,25.1],[59,26],[60,27],[61,27.9],[62,28.9],[63,29.8],[64,30.8],[65,31.8],[66,32.8],[67,33.9],[68,35],[69,36],[70,37.1],[71,38.3],[72,39.4],[73,40.6],[74,41.8],[75,43],[76,44.2],[77,45.5],[78,46.7],[79,48.1],[80,49.4],[81,50.8],[82,52.2],[83,53.7],[84,55.1],[85,56.7],[86,58.2],[87,59.9],[88,61.5],[89,63.3],[90,65.1],[91,67],[92,68.9],[93,71.1],[94,73.3],[95,75.9],[96,78.8],[97,82.1],[98,86.1],[99,91.2],[100,100]];
+  new Chart(document.getElementById(id),{type:'line',data:{labels:full.map(d=>d[0]),datasets:[{label:'Equal',data:full.map(d=>d[0]),borderColor:'rgba(0,0,0,.15)',borderDash:[4,4],borderWidth:1.5,pointRadius:0,fill:false},{label:'OSU',data:full.map(d=>d[1]),borderColor:ac,borderWidth:2,pointRadius:0,fill:{target:0,above:'rgba(192,57,43,.08)'}}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:t=>'Bottom '+t[0].label+'%',label:t=>t.datasetIndex===1?'Earn '+Number(t.raw).toFixed(1)+'% of payroll':'Would earn '+t.label+'%'}}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10},maxTicksLimit:10,callback:v=>v+'%'}},y:{grid:{color:gc},ticks:{color:tc,font:{size:10},callback:v=>v+'%'}}}}});
+}
+
+function makeDist(id){
+  new Chart(document.getElementById(id),{type:'bar',data:{labels:bands.map(b=>b.l),datasets:[{data:bands.map(b=>b.c),backgroundColor:bands.map((_,i)=>i<4?tl:i<6?'#B8860B':ac),borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:t=>Number(t.raw).toLocaleString()+' employees ('+bands[t.dataIndex].p+'%)'}}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10},callback:v=>v>=1000?Math.round(v/1000)+'K':v}},y:{grid:{display:false},ticks:{color:tc,font:{size:11}}}}}});
+}
+
+function makeRarity(id){
+  const el=document.getElementById(id);
+  rarityBars.forEach(b=>{
+    el.innerHTML+=`<div class="bar-row"><div class="bar-label">${b.l}</div><div class="bar-track"><div class="bar-fill" style="width:${b.w};background:${b.c}"></div></div><div class="bar-val">${b.v}</div></div>`;
+  });
+}
+
+function makeTop(id){
+  const el=document.getElementById(id);
+  top20.forEach(p=>{
+    const pay=p.g>=1e6?(p.g/1e6).toFixed(1)+'M':Math.round(p.g/1000)+'K';
+    const col=p.a?ac:tl;
+    el.innerHTML+=`<div class="top-item"><div class="top-rank">${p.r}</div><div><div class="top-name">${p.n}</div><div class="top-title">${p.t}</div></div><div class="top-pay" style="color:${col}">$${pay}</div></div>`;
+  });
+}
+
+function makeCrowd(id){
+  const el=document.getElementById(id);
+  const f=document.createDocumentFragment();
+  for(let i=0;i<2000;i++){const d=document.createElement('div');d.className='crowd-dot';f.appendChild(d);}
+  el.appendChild(f);
+}
+
+makeMtn('mtn1');makeMtn('mtn2');
+makeLorenz('lorenz1');makeLorenz('lorenz2');
+makeDist('dist1');makeDist('dist2');
+makeRarity('rarity1');makeRarity('rarity2');
+makeTop('topList1');
+makeCrowd('crowd1');makeCrowd('crowd2');
+</script>
+</body>
+</html>
